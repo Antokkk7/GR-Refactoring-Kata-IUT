@@ -10,6 +10,8 @@ class GildedRose {
     private static String AGED_BRIE = "Aged Brie";
     private static String BACKSTAGE = "Backstage passes to a TAFKAL80ETC concert";
     private static String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static int MAX_QUALITY = 50;
+    
 
     public void updateQuality() {
         for (Item item : items) {
@@ -23,18 +25,18 @@ class GildedRose {
                     item.quality = item.quality - 1;
                 }
             } else {
-                if (item.quality < 50) {
+                if (item.quality < MAX_QUALITY) {
                     item.quality = item.quality + 1;
 
                     if (item.name.equals(BACKSTAGE)) {
                         if (item.sellIn < 11) {
-                            if (item.quality < 50) {
+                            if (item.quality < MAX_QUALITY) {
                                 item.quality = item.quality + 1;
                             }
                         }
 
                         if (item.sellIn < 6) {
-                            if (item.quality < 50) {
+                            if (item.quality < MAX_QUALITY) {
                                 item.quality = item.quality + 1;
                             }
                         }
@@ -54,7 +56,7 @@ class GildedRose {
                         item.quality = 0;
                     }
                 } else {
-                    if (item.quality < 50) {
+                    if (item.quality < MAX_QUALITY) {
                         item.quality = item.quality + 1;
                     }
                 }
