@@ -19,47 +19,22 @@ class GildedRose {
                 continue;
             }
 
-            if (!item.name.equals(AGED_BRIE)
-                    && !item.name.equals(BACKSTAGE)) {
-                if (item.quality > 0) {
-                    item.quality = item.quality - 1;
-                }
+            if (item.name.equals(AGED_BRIE)) {
+                if (item.quality < MAX_QUALITY) item.quality++;
+                item.sellIn--;
+                if (item.sellIn < 0 && item.quality < MAX_QUALITY) item.quality++;
+
+            } else if (item.name.equals(BACKSTAGE)) {
+                if (item.quality < MAX_QUALITY) item.quality++;
+                if (item.sellIn < 11 && item.quality < MAX_QUALITY) item.quality++;
+                if (item.sellIn < 6 && item.quality < MAX_QUALITY) item.quality++;
+                item.sellIn--;
+                if (item.sellIn < 0) item.quality = 0;
+
             } else {
-                if (item.quality < MAX_QUALITY) {
-                    item.quality = item.quality + 1;
-
-                    if (item.name.equals(BACKSTAGE)) {
-                        if (item.sellIn < 11) {
-                            if (item.quality < MAX_QUALITY) {
-                                item.quality = item.quality + 1;
-                            }
-                        }
-
-                        if (item.sellIn < 6) {
-                            if (item.quality < MAX_QUALITY) {
-                                item.quality = item.quality + 1;
-                            }
-                        }
-                    }
-                }
-            }
-            item.sellIn = item.sellIn - 1;
-
-
-            if (item.sellIn < 0) {
-                if (!item.name.equals(AGED_BRIE)) {
-                    if (!item.name.equals(BACKSTAGE)) {
-                        if (item.quality > 0) {
-                            item.quality = item.quality - 1;
-                        }
-                    } else {
-                        item.quality = 0;
-                    }
-                } else {
-                    if (item.quality < MAX_QUALITY) {
-                        item.quality = item.quality + 1;
-                    }
-                }
+                if (item.quality > 0) item.quality--;
+                item.sellIn--;
+                if (item.sellIn < 0 && item.quality > 0) item.quality--;
             }
         }
     }
