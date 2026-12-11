@@ -9,14 +9,14 @@ class GildedRoseTest {
     
     @Test
     void foo() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("foo", 0, 0) };
         
-        //THEN
+        //WHEN
         GildedRose app = new GildedRose(items);
         app.updateQuality();
         
-        //WHEN
+        //THEN
         assertEquals("foo", app.items[0].name);
     }
 
@@ -43,7 +43,7 @@ class GildedRoseTest {
     
     @Test 
     void isStillGood() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("Produit frauduleux", 1, 10) };
         
         //WHEN
@@ -56,7 +56,7 @@ class GildedRoseTest {
 
     @Test 
     void isTimePassing() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("Produit nul", 5, 1) };
         
         //WHEN
@@ -69,7 +69,7 @@ class GildedRoseTest {
 
     @Test 
     void isOver() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("Soupe magique", 0, 5) };
         
         //WHEN
@@ -82,7 +82,7 @@ class GildedRoseTest {
 
     @Test 
     void isNeverBad() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("Poudre de fer", 0, 0) };
         
         //WHEN
@@ -95,7 +95,7 @@ class GildedRoseTest {
 
     @Test 
     void isAlreadyBad() {
-        // GIVEN
+        //GIVEN
         Item[] items = new Item[] { new Item("Poudre de fer", -2, 0) };
         
         //WHEN
@@ -160,7 +160,7 @@ class GildedRoseTest {
     }
 
     @Test
-    void isAgebBrieOP() {
+    void isAgedBrieOP() {
         //GIVEN
         Item[] items = new Item[] { new Item("Aged Brie", -8, 44) };
         
@@ -267,7 +267,7 @@ class GildedRoseTest {
     }
 
     @Test
-    void isTicketStillValuableAfter() {
+    void isTicketWorthlessAfter() {
         //GIVEN
         Item[] items = new Item[] { new Item("Backstage passes to a TAFKAL80ETC concert", 0, 30) };
         
